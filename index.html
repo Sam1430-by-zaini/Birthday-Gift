@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sister</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --night: #121633;
+    --night-2: #1b2150;
+    --night-3: #262e6b;
+    --lav: #b9a7ff;
+    --mint: #7fe0c9;
+    --gold: #ffd479;
+    --text: #e9e8ff;
+    --muted: #a9acd6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--night);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+.script { font-family: 'Dancing Script', cursive; }
+
+section { padding: 90px 8%; text-align: center; }
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.section-subtitle { color: var(--muted); margin-bottom: 40px; font-size: 15px; }
+
+.divider {
+    width: 80px; height: 2px; margin: 18px auto 34px;
+    background: linear-gradient(90deg, transparent, var(--lav), transparent);
+}
+
+/* STARS */
+#stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.star {
+    position: absolute; border-radius: 50%; background: #fff;
+    animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: .15; } }
+
+.welcome-page, .birthday-page, .surprise-page { position: relative; z-index: 1; }
+
+/* WELCOME */
+.welcome-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 30px 18px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, var(--night-3) 0%, transparent 65%);
+}
+
+.moon {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff8dc, var(--gold));
+    box-shadow: 0 0 60px 10px #ffd47955;
+    margin-bottom: 30px;
+    animation: moonGlow 5s ease-in-out infinite;
+}
+@keyframes moonGlow { 50% { box-shadow: 0 0 90px 22px #ffd47966; } }
+
+.hero-small { color: var(--muted); letter-spacing: 1px; font-size: 15px; margin-bottom: 14px; }
+
+.welcome-page h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3.4rem, 11vw, 7rem);
+    color: var(--lav);
+    text-shadow: 0 0 30px #b9a7ff66;
+    animation: fadeDown 1.4s ease;
+}
+
+.welcome-page h2 { color: var(--gold); font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 600; margin: 8px 0; }
+
+.age { color: var(--mint); margin: 10px; font-size: 18px; }
+
+.hero-text { max-width: 540px; line-height: 1.9; color: var(--muted); padding: 8px 12px; }
+
+.main-btn {
+    border: none; cursor: pointer; margin-top: 26px;
+    background: linear-gradient(120deg, var(--lav), var(--mint));
+    color: var(--night); font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 15px;
+    padding: 15px 32px; border-radius: 12px;
+    box-shadow: 0 8px 28px #b9a7ff40; transition: .3s;
+}
+.main-btn:hover { transform: translateY(-4px); box-shadow: 0 12px 34px #7fe0c955; }
+.main-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+
+/* WISHES */
+.letter {
+    max-width: 760px; margin: 0 auto 50px;
+    font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 2;
+    color: var(--text);
+}
+
+.cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px; max-width: 1050px; margin: auto;
+}
+
+.wish-card {
+    background: var(--night-2); border: 1px solid #3a4390; border-radius: 6px 26px 6px 26px;
+    padding: 32px 20px;
+}
+.wish-card .emoji { font-size: 36px; margin-bottom: 12px; }
+.wish-card h3 { color: var(--lav); font-size: 1.5rem; margin-bottom: 8px; }
+.wish-card p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+.note {
+    max-width: 800px; margin: 50px auto 0; padding: 30px;
+    background: var(--night-2); border-left: 4px solid var(--gold); border-radius: 12px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.9;
+    text-align: left;
+}
+
+/* MEMORIES */
+.memories { background: linear-gradient(180deg, var(--night), var(--night-2)); }
+
+.timeline { max-width: 760px; margin: 0 auto; text-align: left; position: relative; }
+.timeline::before {
+    content: ""; position: absolute; left: 18px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--lav), var(--mint));
+}
+.memory { position: relative; padding: 0 0 36px 30px; margin-left: 28px; }
+.memory::before {
+    content: "★"; position: absolute; left: -38px; top: -2px;
+    color: var(--gold); font-size: 22px;
+}
+.memory h3 { color: var(--mint); font-size: 1.6rem; margin-bottom: 6px; }
+.memory p { color: var(--muted); line-height: 1.85; font-size: 15px; }
+
+/* PHOTOS */
+.photo-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    max-width: 960px; margin: 50px auto 0;
+}
+.photo {
+    height: 230px; border-radius: 14px; overflow: hidden;
+    background: var(--night-3); display: flex; align-items: center; justify-content: center;
+    font-size: 48px; border: 1px dashed #5a63b5;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* DUA */
+.blessings { background: var(--night); }
+.dua-box {
+    max-width: 820px; margin: auto; padding: 45px 30px;
+    background: var(--night-2); border: 1px solid #3a4390; border-radius: 22px;
+}
+.arabic { font-size: 28px; line-height: 2.1; color: var(--gold); margin-bottom: 16px; }
+.dua-box p { line-height: 2; color: var(--muted); margin-bottom: 16px; }
+
+/* SURPRISE */
+.surprise-page { display: none; opacity: 0; }
+.surprise-page.show { display: flex; flex-direction: column; min-height: 100vh; animation: pageReveal 1.4s ease forwards; }
+.surprise-page .surprise { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+.cake { font-size: 110px; margin: 20px; display: inline-block; cursor: pointer; transition: .3s; background: none; border: none; }
+.cake:hover { transform: scale(1.08) rotate(-3deg); }
+.cake:focus-visible { outline: 3px solid var(--gold); border-radius: 20px; }
+.cake-note { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.cake-message { margin-top: 18px; font-family: 'Dancing Script', cursive; font-size: 34px; color: var(--mint); min-height: 50px; }
+
+.final-message {
+    display: none; max-width: 640px; margin: 34px auto 0; padding: 30px;
+    background: var(--night-2); border: 1px solid var(--lav); border-radius: 20px; line-height: 2;
+    box-shadow: 0 0 40px #b9a7ff33;
+}
+.final-message h2 { color: var(--gold); margin-bottom: 14px; font-size: 2rem; }
+.final-message p { color: var(--text); }
+
+footer { padding: 45px 15px; text-align: center; background: #0b0e24; }
+footer .script { font-size: 36px; color: var(--gold); }
+footer p { font-size: 13px; margin-top: 10px; color: var(--muted); }
+
+/* PAGE TRANSITIONS */
+.birthday-page { display: none; opacity: 0; }
+.birthday-page.show { display: block; animation: pageReveal 1.4s ease forwards; }
+.hide { animation: pageExit .8s ease forwards; }
+@keyframes pageExit { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
+@keyframes pageReveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.active { opacity: 1; transform: none; }
+
+#confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+
+@media (max-width: 700px) {
+    section { padding: 70px 6%; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .photo { height: 180px; }
+    .letter { font-size: 18px; }
+}
+@media (max-width: 380px) { .photo-grid { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+<div id="stars"></div>
+
+<!-- PAGE 1: WELCOME -->
+<div class="welcome-page" id="welcomePage">
+
+    <div class="moon"></div>
+
+    <p class="hero-small">To the brightest star in our family</p>
+
+    <h1>Happy Birthday!</h1>
+
+    <h2 class="js-name">Dear Churail</h2>
+
+
+    <p class="hero-text">
+        Some people are lucky enough to have a sister who is also a best friend.
+        Today is all about you, and everything that makes you so special.
+    </p>
+
+    <button class="main-btn" onclick="openSurprise()">🎁 Open Your Surprise</button>
+
+</div>
+
+<!-- PAGE 2: MAIN WEBSITE -->
+<div id="birthdayPage" class="birthday-page">
+
+<div id="mainContent">
+
+<!-- WISHES -->
+<section class="wishes" id="wishes">
+
+    <div class="reveal">
+        <h2 class="section-title">A Letter for My Sister</h2>
+        <div class="divider"></div>
+
+        <p class="letter">
+            Dear <span class="js-name">Sister</span>,<br>
+            السلام علیکم<br><br>
+            From sharing secrets to sharing snacks, from silly fights to
+            endless laughs, you have been part of my favorite memories.
+            You are my little curail, my little supporter, and the person
+            who don't understand me without needing a single word.<br><br>
+            May Allah fill your life with happiness, good health, and success.
+            May every year be more beautiful than the last. Ameen.
+        </p>
+    </div>
+
+</section>
+
+<!-- MEMORIES -->
+<section class="memories" id="memories">
+
+    <div class="reveal">
+        <h2 class="section-title">May God Bless You</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">May Allah Bless You with</p>
+    </div>
+
+    <div class="timeline reveal">
+        <div class="memory">
+            <h3>Success</h3>
+            <p>May every dream you chase turn into something real.</p>
+        </div>
+        <div class="memory">
+            <h3>Peace</h3>
+            <p>May your heart always be calm and your days be gentle.</p>
+        </div>
+        <div class="memory">
+            <h3>Happiness</h3>
+            <p>May you find a reason to smile every single day.</p>
+        </div>
+        <div class="memory">
+            <h3>Love</h3>
+            <p>May you always be surrounded by people who value you.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- DUA -->
+<section class="blessings" id="blessings">
+
+    <div class="reveal">
+        <h2 class="section-title">A Prayer for You</h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="dua-box reveal">
+
+        <div class="arabic" dir="rtl">
+            رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ
+        </div>
+
+        <p>
+            “اے ہمارے رب! ہمیں دنیا میں بھی بھلائی عطا فرما اور آخرت میں بھی بھلائی عطا فرما اور ہمیں آگ کے عذاب سے بچا۔”
+        </p>
+
+        <p>
+            May Allah bless my dear sister with good health, a long life,
+            a peaceful heart, and success in everything she does.
+        </p>
+
+        <p>
+            May He fill her life with love, protect her from every difficulty,
+            and grant her the happiness she truly deserves.
+        </p>
+
+        <h3 class="script" style="font-size:38px;color:var(--lav);">
+            Ameen Ya Rabbal Alameen 🤲
+        </h3>
+    </div>
+
+    <div class="reveal" style="margin-top:45px;">
+        <p class="section-subtitle" style="margin-bottom:12px;">There is one last thing waiting for you...</p>
+        <button class="main-btn" onclick="openCakeSurprise()">🎂 Open Your Little Surprise</button>
+    </div>
+
+</section>
+
+</div>
+<!-- end #mainContent -->
+
+<!-- SURPRISE PAGE -->
+<div id="surprisePage" class="surprise-page">
+
+<section class="surprise" id="surprise">
+
+    <div class="reveal">
+
+        <h2 class="section-title">One Last Little Surprise</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">Make a wish, close your eyes, and let the magic begin!</p>
+
+        <button class="cake" id="cake" onclick="blowCandles()" aria-label="Blow out the candles">🎂</button>
+
+        <p class="cake-note">Tap the cake to blow out your candles 🕯️</p>
+
+        <div class="cake-message" id="cakeMessage"></div>
+
+        <button class="main-btn" onclick="makeWish()">✨ Make a Wish ✨</button>
+
+        <div class="final-message" id="finalMessage">
+            <h2>Happy <span class="js-age">22</span>th Birthday, <span class="js-name">Sister</span>! 💜</h2>
+            <p>
+                You make our home brighter just by being in it.
+                May all your wishes come true, may your heart stay peaceful,
+                and may you always keep shining.<br><br>
+                I love you, always and forever.<br><br>
+                <strong>Stay blessed, my dear churail. Ameen! 🤲</strong>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <div class="script">With all my love, <span class="js-from">Your Sibling</span></div>
+    <p>Made with love for the best sister in the world.</p>
+</footer>
+
+</div>
+<!-- end #surprisePage -->
+
+</div>
+<!-- end #birthdayPage -->
+
+<script>
+
+// ----------------------------------
+// EDIT YOUR DETAILS HERE
+// ----------------------------------
+const CONFIG = {
+    from: "Ahtisham Ali",      // your name
+    age: "18"               // her new age
+};
+
+
+document.querySelectorAll('.js-from').forEach(el => el.textContent = CONFIG.from);
+document.querySelectorAll('.js-age').forEach(el => el.textContent = CONFIG.age);
+
+// ----------------------------------
+// STARRY BACKGROUND
+// ----------------------------------
+const starBox = document.getElementById('stars');
+for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    const size = Math.random() * 2.5 + 1;
+    s.className = 'star';
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.opacity = Math.random() * 0.7 + 0.3;
+    starBox.appendChild(s);
+}
+
+// ----------------------------------
+// SCROLL REVEAL
+// ----------------------------------
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ----------------------------------
+// CAKE
+// ----------------------------------
+let candlesBlown = false;
+
+function blowCandles() {
+    const msg = document.getElementById('cakeMessage');
+    if (!candlesBlown) {
+        msg.textContent = '✨ Your wishes have been sent to the stars! ✨';
+        candlesBlown = true;
+        launchConfetti();
+    } else {
+        msg.textContent = 'Your wishes are already on their way! 💜';
+    }
+}
+
+function makeWish() {
+    const box = document.getElementById('finalMessage');
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    launchConfetti();
+}
+
+// ----------------------------------
+// CONFETTI
+// ----------------------------------
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+let confetti = [];
+let animationRunning = false;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function launchConfetti() {
+    const colors = ['#b9a7ff', '#7fe0c9', '#ffd479', '#ffffff', '#8f7bff', '#ffb3d1'];
+    for (let i = 0; i < 150; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 8 + 3,
+            speed: Math.random() * 4 + 2,
+            angle: Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360
+        });
+    }
+    if (!animationRunning) {
+        animationRunning = true;
+        animateConfetti();
+    }
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(p => {
+        p.y += p.speed;
+        p.x += Math.sin(p.angle) * 2;
+        p.rotation += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+    });
+    confetti = confetti.filter(p => p.y < canvas.height + 20);
+    if (confetti.length > 0) {
+        requestAnimationFrame(animateConfetti);
+    } else {
+        animationRunning = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+}
+
+// ----------------------------------
+// PAGE FLOW
+// ----------------------------------
+function openSurprise() {
+    const welcome = document.getElementById('welcomePage');
+    const birthday = document.getElementById('birthdayPage');
+    welcome.classList.add('hide');
+    setTimeout(() => {
+        welcome.style.display = 'none';
+        birthday.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        launchConfetti();
+    }, 800);
+}
+
+function openCakeSurprise() {
+    const main = document.getElementById('mainContent');
+    const surprise = document.getElementById('surprisePage');
+    main.classList.add('hide');
+    setTimeout(() => {
+        main.style.display = 'none';
+        surprise.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        launchConfetti();
+    }, 800);
+}
+
+</script>
+
+</body>
+</html>
